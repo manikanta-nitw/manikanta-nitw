@@ -1,7 +1,7 @@
 # UWB impulse-radio mixer in 180 nm CMOS
 **RF integrated circuits · Schematic design · Transient and spectral analysis**
 
-My work covered the pulse generator, oscillator and double-balanced Gilbert mixer, from circuit design through simulation. The central design question was how to generate a brief RF burst and use it to drive frequency translation.
+I used **Cadence Virtuoso** to design and simulate the pulse generator, oscillator and double-balanced Gilbert mixer. The central design question was how to generate a brief RF burst and use it to drive frequency translation.
 
 ![A three-stage delay chain gates an LC oscillator that drives the Gilbert switching quad.](./signal-path.svg)
 
