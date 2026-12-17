@@ -30,17 +30,15 @@
 
 ## More projects
 
-### 🌞 **Solar-Powered IoT Environmental Monitoring & Cloud Dashboard**  
-A complete ESP32-based IoT system that monitors temperature, humidity, pressure, soil moisture & light using solar power.  
-- 🔋 Solar-powered autonomous operation  
-- 📡 Cloud dashboard (Firebase)  
-- 💾 SD card data logging  
-- 📟 OLED real-time display  
-- 🛠️ ESP32 + DHT22 + BMP280 + Soil Moisture + LDR  
-✔ Tools: Arduino C/C++, Firebase, HTML, CSS, JS    
-*Live Dashboard** — Responsive e-commerce front-end with smart search & Netlify deployment.  
-[🔗 Live site](https://mpy-eiproject.netlify.app/) • [💻 Repo](https://github.com/manikanta-nitw/REPO-NAME-PICKLES)
+### Solar-powered IoT field station · ESP32
 
+[![Illustrated solar-powered monitoring station in a rice field](https://raw.githubusercontent.com/manikanta-nitw/olar-Powered-IoT-Environmental-Monitoring-and-Data-Logging-System-Using-ESP32/main/images/field-station.svg)](https://github.com/manikanta-nitw/olar-Powered-IoT-Environmental-Monitoring-and-Data-Logging-System-Using-ESP32)
+
+**[Explore the field station](https://github.com/manikanta-nitw/olar-Powered-IoT-Environmental-Monitoring-and-Data-Logging-System-Using-ESP32)** · [Firmware](https://github.com/manikanta-nitw/olar-Powered-IoT-Environmental-Monitoring-and-Data-Logging-System-Using-ESP32/blob/main/esp32_main.ino) · [90-second walkthrough](https://github.com/manikanta-nitw/olar-Powered-IoT-Environmental-Monitoring-and-Data-Logging-System-Using-ESP32#present-in-90-seconds)
+
+Follow a soil reading from the ESP32 to the OLED and SD card. See why a working display can hide a storage failure.
+
+*Concept illustration · Embedded C++ · Sensor integration · Local weather and soil monitoring*
 
 ---
 
