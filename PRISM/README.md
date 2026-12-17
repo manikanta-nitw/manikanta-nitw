@@ -1,4 +1,7 @@
 # PRISM
+
+> **Key finding** · The simulated beam peaked at the intended 20°, even though only 52.4% of the square Phoenix test predictions met our width tolerance. The two checks measure different aspects of the design.
+
 **Physics-Informed Reflectarray Inverse System Modelling for Sub-6 GHz 5G Applications**
 
 ![Calculated target phase across a 20 by 20 reflectarray](./phase.svg)
@@ -45,8 +48,41 @@ At 3.5 GHz, all 400 predicted widths fell within the allowed design range. The p
 
 Near resonance, a tiny width change can move the phase sharply. The predicted widths produced a **20.8° mean absolute phase error**. Searching the same forward model in finer 0.01 mm steps reduced that error to **1.6°**. That comparison pointed to a way to improve training coverage, sampling at equal phase intervals where the response changes fastest.
 
+## The tolerance check that changed how we read the results
+
+![Square Phoenix geometry, 52.4 percent within the width tolerance and phase error for two methods.](./phoenix.svg)
+
+The square Phoenix cell places a copper patch inside a square loop. In the illustrated 14 mm example, the trace is 1 mm wide and the inner patch measures 10 mm across. Varying the outer width changes both features together. The illustration shows one example from the design range.
+
+| Question | Evidence | Interpretation |
+|---|---|---|
+| Does the model follow the overall dimension trend? | R² = 0.9987 | It tracks most variation across the sampled range. |
+| How large is a typical width error? | Mean absolute error of 0.0731 mm | The average exceeds the project’s 0.05 mm threshold. |
+| How often is the prediction within tolerance? | 52.4% of test predictions | Nearly half require closer review under that criterion. |
+
+These figures come from the square Phoenix rerun in Table 5.6. The width check uses held-out numerical examples. The phase-error comparison in the figure uses the separate 400-cell array study. Neither quantity measures the yield of a fabricated board.
+
+<details>
+<summary><strong>Why the phase map has curved bands</strong></summary>
+
+The feed is farther from the corners of the aperture than from its centre. The required phase compensates for that varying path length. Steering adds a second term that varies across the aperture.
+
+For the principal plane used here, the phase before wrapping is
+
+$$
+\Phi(x,y) = \frac{2\pi}{\lambda} \left(\sqrt{x^2+y^2+F^2} - x\sin\theta_0\right).
+$$
+
+Here, *F* is the feed distance, *λ* is wavelength and *θ₀* is the desired beam angle. The map wraps each value into a single turn. A sudden colour change at the wrap boundary can therefore represent two phases that are close together.
+
+</details>
+
 ## What remains to be tested
 
 These are numerical results from the team's analytical model. The forward check uses the same physics as the training data. It cannot independently verify resonance positions, losses or coupling between neighbouring cells. Next steps are full-wave calibration, PCB fabrication and antenna measurements in an anechoic chamber.
 
-*Source · Team project report, Chapter 5, Tables 5.2, 5.9 and 5.10, and Chapter 6. The phase illustration uses Equation 3.26. This public overview omits the full report, presentation and implementation.*
+*Source · Team project report, Chapter 5, Tables 5.2, 5.6, 5.9 and 5.10, and Chapter 6. The phase illustration uses Equation 3.26. This public overview omits the full report, presentation and implementation.*
+
+---
+
+[Portfolio](https://github.com/manikanta-nitw)  /  [Radar design](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/Counter-UAS-Radar)  ·  [CMOS mixer](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/RFIC)  ·  [Antenna array](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/Antenna-Array)  ·  **PRISM**
