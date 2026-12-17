@@ -15,6 +15,16 @@
 
 # 🚀 Featured Projects
 
+### Counter-UAS · Passive radar and RF direction finding
+
+[![Counter-UAS radar and RF direction finding design study](https://raw.githubusercontent.com/manikanta-nitw/manikanta-nitw/main/Counter-UAS-Radar/cover.svg)](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/Counter-UAS-Radar)
+
+Can a radar return and a radio bearing identify the same aircraft? I designed a two-path SDR concept, analysed five ways the evidence could mislead a reviewer and outlined how to test those assumptions.
+
+[**Explore the illustrated design study →**](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/Counter-UAS-Radar) · System architecture · Failure analysis · Proposed validation
+
+---
+
 ### RF circuit design and antenna validation
 
 | Project | Engineering evidence |
