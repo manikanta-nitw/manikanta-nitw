@@ -15,6 +15,16 @@
 
 # 🚀 Featured Projects
 
+### PRISM · Reflectarray inverse design for sub-6 GHz 5G
+
+[![PRISM — required reflection phase for 400 cells at 3.5 GHz](https://raw.githubusercontent.com/manikanta-nitw/manikanta-nitw/main/PRISM/phase.svg)](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/PRISM)
+
+How do you steer a radio beam with a flat sheet of patterned copper? In our **NIT Warangal ECE team project**, we compared 11 cell designs and five regression algorithms. Our 20 × 20 array model placed the beam peak at the requested **20°**. We then checked where small errors in copper dimensions caused large phase errors.
+
+[**Read the engineering case study →**](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/PRISM) · Numerical study · RF electronics · Machine learning
+
+---
+
 ### 🌞 **Solar-Powered IoT Environmental Monitoring & Cloud Dashboard**  
 A complete ESP32-based IoT system that monitors temperature, humidity, pressure, soil moisture & light using solar power.  
 - 🔋 Solar-powered autonomous operation  
