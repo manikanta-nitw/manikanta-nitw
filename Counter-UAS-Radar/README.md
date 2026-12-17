@@ -2,6 +2,9 @@
 
 # SDR-based counter-UAS radar and RF direction finding
 
+> **Design only** · Two sensing paths, five failure modes and a proposed evaluation. The central question is when the evidence is strong enough to associate two observations.
+
+
 **Design study by Manikanta Mommileti** · Electronics and Communication Engineering · NIT Warangal
 
 A passive radar receiver sees a possible reflection. A second receiver picks up a radio transmission in roughly the same direction. **Is that enough to conclude they came from the same drone?**
@@ -20,6 +23,20 @@ I designed the two sensing paths, compared hardware options, documented five fai
 
 **RF direction finding** uses differences between antenna signals to estimate the direction of a transmission. One bearing cannot establish a unique position or confirm which device sent the signal.
 
+## A case of mistaken identity
+
+![One reflection and one bearing can have several explanations. Identity remains unresolved.](./evidence.svg)
+
+Imagine reviewing a scene where a bird crosses the field of view while someone nearby operates a wireless camera. The two sensors could each report something real. Combining those observations into a single aircraft track would introduce an error that neither receiver made on its own.
+
+| A statement in a draft report | What the evidence actually supports |
+|---|---|
+| “The receiver located the transmitter.” | A bearing describes a direction. The distance along that direction remains unknown. |
+| “The aircraft disappeared.” | The receiver stopped reporting a return. The cause remains uncertain. |
+| “Two peaks indicate two aircraft.” | The display contains two peaks. Reflections can create more than one peak from a single source. |
+
+The distinction matters for technical review. A statement can accurately describe a display and still overstate what happened in the scene.
+
 ## Five ways the evidence can mislead
 
 | Failure mode | What a reviewer might see | Why it matters |
@@ -34,6 +51,21 @@ I designed the two sensing paths, compared hardware options, documented five fai
 
 The first evaluation would use labelled recordings and simulated interference offline. I would compare the same scenes before and after interference, track the fraction of known events detected and count false alarms in background-only intervals. I would review ambiguous cases separately, including scenes where the two sensing paths disagree.
 
+<details>
+<summary><strong>How I would document a disputed observation</strong></summary>
+
+A useful review record would preserve the original observation, the interpretation being tested, plausible alternatives and the independent evidence available to the reviewer. A scene with no reliable reference label would remain unresolved.
+
+For example, if the radio bearing changed while the reflected signal remained stable, I would record the disagreement without assuming either sensor was correct. A test summary would report how many cases remained ambiguous so that excluding them could not quietly inflate the apparent success rate.
+
+</details>
+
+### Why a passive design still needs validation
+
+The proposed receiver uses an external signal source. Its performance therefore depends on what that source illuminates and what reaches the antennas. Passive operation alone establishes neither the quality of the observations nor the electromagnetic signature of the complete electronics.
+
 **Evidence boundary** · This study makes no measured claims about detection range, classification accuracy, location accuracy or interference resilience.
 
-[Back to my engineering portfolio](https://github.com/manikanta-nitw)
+---
+
+[Portfolio](https://github.com/manikanta-nitw)  /  **Radar design**  ·  [CMOS mixer](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/RFIC)  ·  [Antenna array](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/Antenna-Array)  ·  [PRISM](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/PRISM)
