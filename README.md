@@ -19,7 +19,7 @@
 
 | Project | Engineering evidence |
 |---|---|
-| [180 nm CMOS impulse-radio mixer](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/RFIC) | Follow the signal from the pulse generator to the Gilbert mixer and check a 200 MHz difference frequency. |
+| [180 nm CMOS impulse-radio mixer](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/RFIC) | Designed and simulated a pulse generator and Gilbert mixer in **Cadence Virtuoso**. The case study walks through a 200 MHz frequency check. |
 | [2.4 GHz microstrip array](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/Antenna-Array) | Compare three optimisation algorithms in MATLAB and examine the limits of HFSS Custom Array validation. |
 
 ### PRISM · Reflectarray inverse design for sub-6 GHz 5G
