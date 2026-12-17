@@ -1,7 +1,18 @@
 # 2.4 GHz microstrip antenna array
+
+> **Design decision** · Allowing nonuniform spacing improved the simulated sidelobe level by 0.25 dB in the second experiment. That small gain needs a closer look before committing to a more complicated board.
+
 **20 elements · MATLAB · Ansys HFSS · NIT Warangal ECE**
 
 How much does moving the patches help once their excitation amplitudes are already optimised? In our two-person project, we separated that question from the choice of optimisation algorithm.
+
+## Start with the physical scale
+
+![Rectangular patch dimensions and the 19 intervals in the uniform 20-element array.](./geometry.svg)
+
+At 2.4 GHz, the free-space wavelength is about 125 mm. Half a wavelength gives a convenient starting separation of 62.5 mm. There are **19 gaps between 20 centres**, so the baseline spans about 1.19 m before adding edge margins. This makes element position a practical layout decision as well as a mathematical variable.
+
+Each patch contributes a field with its own amplitude and phase. Adjusting the amplitudes changes how strongly the elements contribute. Moving an element changes how its contribution lines up with the others at different viewing angles.
 
 ![Amplitude-only comparison at fixed spacing. CTPOA reached −29.47 dB.](./comparison.svg)
 
@@ -21,12 +32,39 @@ CTPOA improved on the genetic algorithm by **2.51 dB** in this comparison. We us
 
 In a separate optimisation run, amplitude control alone gave **−30.23 dB**. Varying both amplitude and position gave **−30.48 dB**. That extra **0.25 dB** came with a nonuniform layout. Before committing to the more complex design, I would check whether the improvement survives coupling and fabrication tolerances.
 
+<details>
+<summary><strong>Reading the two comparisons without mixing up the runs</strong></summary>
+
+The first experiment asked which algorithm gave the lowest sidelobe level with spacing fixed. The second asked which variables to optimise using the selected algorithm. The report gives different amplitude-only values in those experiments.
+
+| Experiment | Starting result | Comparison result | Change |
+|---|---:|---:|---:|
+| Algorithm selection at fixed spacing | GA −26.96 dB | CTPOA −29.47 dB | 2.51 dB |
+| Choice of adjustable variables | Amplitude −30.23 dB | Amplitude and position −30.48 dB | 0.25 dB |
+
+The second row isolates the layout question within that run. Subtracting the first row’s CTPOA value from the second row’s joint result would mix two experiments. The detailed plot in Figure 6.5 gives −30.48 dB, while the report summary gives −30.6 dB. I use the plotted result throughout this page.
+
+</details>
+
 ## 3 · Check the pattern in HFSS
 
 We designed a 38.03 × 29.4 mm rectangular patch on FR-4, simulated its element pattern and imported six sets of coordinates and weights through HFSS Custom Array. The resulting pattern retained the broadside main beam and showed sidelobe suppression near −30 dB.
+
+### Following the data from MATLAB to HFSS
+
+| Input | What it contributes | What to check |
+|---|---|---|
+| Simulated FR-4 patch | Directional response of one element | Resonance and orientation |
+| MATLAB coordinates | Relative locations of all 20 elements | Length units and ordering |
+| Excitation weights | Relative drive at each position | Each weight stays attached to the correct element |
+| HFSS Custom Array | Combined pattern for the given configuration | Main-beam direction and relative sidelobe heights |
+
+The six imports covered the three first-stage amplitude solutions and three later CTPOA configurations. This allowed us to inspect how a directional patch pattern changed the interpretation of the mathematical array factor.
 
 **Validation boundary** · HFSS combined the isolated patch pattern with the array factor. Mutual coupling and active impedance changes require a separate full-array analysis. The numbers above are MATLAB results, with no fabricated-board measurements.
 
 *Source · Team project report, sections 3.2 and 6.1–6.3. The joint result uses the value in Figure 6.5 and its accompanying text.*
 
-[Back to portfolio](https://github.com/manikanta-nitw)
+---
+
+[Portfolio](https://github.com/manikanta-nitw)  /  [Radar design](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/Counter-UAS-Radar)  ·  [CMOS mixer](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/RFIC)  ·  **Antenna array**  ·  [PRISM](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/PRISM)
