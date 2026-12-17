@@ -15,30 +15,14 @@
 
 # 🚀 Featured Projects
 
-### Counter-UAS · Passive radar and RF direction finding
+![Four illustrated engineering studies covering passive radar, CMOS mixing, antenna arrays and inverse modelling](https://raw.githubusercontent.com/manikanta-nitw/manikanta-nitw/main/rf-portfolio.svg)
 
-[![Counter-UAS radar and RF direction finding design study](https://raw.githubusercontent.com/manikanta-nitw/manikanta-nitw/main/Counter-UAS-Radar/cover.svg)](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/Counter-UAS-Radar)
-
-Can a radar return and a radio bearing identify the same aircraft? I designed a two-path SDR concept, analysed five ways the evidence could mislead a reviewer and outlined how to test those assumptions.
-
-[**Explore the illustrated design study →**](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/Counter-UAS-Radar) · System architecture · Failure analysis · Proposed validation
-
----
-
-### RF circuit design and antenna validation
-
-| Project | Engineering evidence |
-|---|---|
-| [180 nm CMOS impulse-radio mixer](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/RFIC) | Designed and simulated a pulse generator and Gilbert mixer in **Cadence Virtuoso**. The case study walks through a 200 MHz frequency check. |
-| [2.4 GHz microstrip array](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/Antenna-Array) | Compare three optimisation algorithms in MATLAB and examine the limits of HFSS Custom Array validation. |
-
-### PRISM · Reflectarray inverse design for sub-6 GHz 5G
-
-[![PRISM — required reflection phase for 400 cells at 3.5 GHz](https://raw.githubusercontent.com/manikanta-nitw/manikanta-nitw/main/PRISM/phase.svg)](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/PRISM)
-
-How do you steer a radio beam with a flat sheet of patterned copper? In our **NIT Warangal ECE team project**, we compared 11 cell designs and five regression algorithms. Our 20 × 20 array model placed the beam peak at the requested **20°**. We then checked where small errors in copper dimensions caused large phase errors.
-
-[**Read the engineering case study →**](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/PRISM) · Numerical study · RF electronics · Machine learning
+| Engineering study | Question explored | Evidence |
+|---|---|---|
+| [01 · Counter-UAS radar](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/Counter-UAS-Radar) | When can a reflection and a radio bearing mislead a reviewer? | Two sensing paths, five failure modes and a proposed test plan |
+| [02 · 180 nm CMOS mixer](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/RFIC) | How does a short oscillator burst produce a 200 MHz difference signal? | Cadence Virtuoso simulation and a worked frequency check |
+| [03 · 2.4 GHz antenna array](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/Antenna-Array) | Is a more complex layout worth 0.25 dB of sidelobe improvement? | MATLAB optimisation and six Ansys HFSS Custom Array configurations |
+| [04 · PRISM 5G reflectarray](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/PRISM) | How can a model with R² above 0.998 miss a design tolerance? | 106,040 analytical samples and a 400-cell numerical study |
 
 ---
 
