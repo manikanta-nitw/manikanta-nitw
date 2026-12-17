@@ -13,18 +13,22 @@
 
 ---
 
-# 🚀 Featured Projects
+## Selected RF and sensing projects
 
-![Four illustrated engineering studies covering passive radar, CMOS mixing, antenna arrays and inverse modelling](https://raw.githubusercontent.com/manikanta-nitw/manikanta-nitw/main/rf-portfolio.svg)
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/manikanta-nitw/manikanta-nitw/tree/main/Counter-UAS-Radar"><img width="100%" src="https://raw.githubusercontent.com/manikanta-nitw/manikanta-nitw/main/Counter-UAS-Radar/coast.svg" alt="Coastal listening station, broadcast tower and aircraft in a sunset illustration"/><br/><strong>Passive radar &amp; RF direction finding</strong></a><br/>System design · Two observations, one unresolved identity</td>
+<td width="50%" valign="top"><a href="https://github.com/manikanta-nitw/manikanta-nitw/tree/main/RFIC"><img width="100%" src="https://raw.githubusercontent.com/manikanta-nitw/manikanta-nitw/main/RFIC/silicon.svg" alt="Conceptual copper spiral inductors on a silicon die"/><br/><strong>180 nm CMOS impulse-radio mixer</strong></a><br/>Cadence Virtuoso · A 200 MHz frequency check</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/manikanta-nitw/manikanta-nitw/tree/main/Antenna-Array"><img width="100%" src="https://raw.githubusercontent.com/manikanta-nitw/manikanta-nitw/main/Antenna-Array/interference.svg" alt="Illustrated wavefronts overlapping above an array of radiating patches"/><br/><strong>20-element microstrip antenna array</strong></a><br/>MATLAB &amp; HFSS · The value of changing the spacing</td>
+<td width="50%" valign="top"><a href="https://github.com/manikanta-nitw/manikanta-nitw/tree/main/PRISM"><img width="100%" src="https://raw.githubusercontent.com/manikanta-nitw/manikanta-nitw/main/PRISM/wavefront.svg" alt="Sculptural interpretation of a tilted wavefront over a patterned panel"/><br/><strong>PRISM · 5G reflectarray inverse design</strong></a><br/>Numerical study · 400 cells, one 20° beam</td>
+</tr>
+</table>
 
-| Engineering study | Question explored | Evidence |
-|---|---|---|
-| [01 · Counter-UAS radar](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/Counter-UAS-Radar) | When can a reflection and a radio bearing mislead a reviewer? | Two sensing paths, five failure modes and a proposed test plan |
-| [02 · 180 nm CMOS mixer](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/RFIC) | How does a short oscillator burst produce a 200 MHz difference signal? | Cadence Virtuoso simulation and a worked frequency check |
-| [03 · 2.4 GHz antenna array](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/Antenna-Array) | Is a more complex layout worth 0.25 dB of sidelobe improvement? | MATLAB optimisation and six Ansys HFSS Custom Array configurations |
-| [04 · PRISM 5G reflectarray](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/PRISM) | How can a model with R² above 0.998 miss a design tolerance? | 106,040 analytical samples and a 400-cell numerical study |
+*Select a cover to explore the design. The covers are AI-generated illustrations. Each study identifies its simulations, calculations or proposed tests.*
 
----
+## More projects
 
 ### 🌞 **Solar-Powered IoT Environmental Monitoring & Cloud Dashboard**  
 A complete ESP32-based IoT system that monitors temperature, humidity, pressure, soil moisture & light using solar power.  
