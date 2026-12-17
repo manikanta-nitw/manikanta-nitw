@@ -1,0 +1,39 @@
+![Counter-UAS design study. Concept illustration of a reflected signal and transmitter bearing, with no field data.](./cover.svg)
+
+# SDR-based counter-UAS radar and RF direction finding
+
+**Design study by Manikanta Mommileti** · Electronics and Communication Engineering · NIT Warangal
+
+A passive radar receiver sees a possible reflection. A second receiver picks up a radio transmission in roughly the same direction. **Is that enough to conclude they came from the same drone?**
+
+I designed this software-defined radio (SDR) concept around that question. The two receivers observe different physical events. A reflection could come from a bird or vehicle, and the transmitter could be somewhere on the ground. The design keeps those observations separate so a reviewer can see where uncertainty enters the interpretation.
+
+## What I completed
+
+I designed the two sensing paths, compared hardware options, documented five failure modes and wrote an evaluation plan. Hardware assembly, signal capture, field trials and interference testing remain proposed work. Both illustrations are conceptual.
+
+## Two ways to observe the same area
+
+![Passive radar compares reference and reflected signals for delay and Doppler. RF direction finding estimates a bearing from phase differences.](./paths.svg)
+
+**Passive bistatic radar** uses an existing broadcast as a reference. A delayed or frequency-shifted copy in the surveillance channel can suggest a moving reflector. A candidate return still needs independent evidence before it can be classified.
+
+**RF direction finding** uses differences between antenna signals to estimate the direction of a transmission. One bearing cannot establish a unique position or confirm which device sent the signal.
+
+## Five ways the evidence can mislead
+
+| Failure mode | What a reviewer might see | Why it matters |
+|---|---|---|
+| Receiver clipping | Flattened waveform peaks | A strong signal can hide a weaker return. |
+| Channel phase drift | A bearing that shifts over time | Apparent motion may originate in the receiver. |
+| Multipath | Several peaks from one source | Reflections can inflate the apparent number of objects. |
+| Detection threshold masking | A weak return disappears near a stronger one | A missed detection can look like an empty scene. |
+| Loss of micro-Doppler detail | A return without clear periodic features | The evidence may be insufficient to distinguish a bird from a drone. |
+
+## Proposed evaluation
+
+The first evaluation would use labelled recordings and simulated interference offline. I would compare the same scenes before and after interference, track the fraction of known events detected and count false alarms in background-only intervals. I would review ambiguous cases separately, including scenes where the two sensing paths disagree.
+
+**Evidence boundary** · This study makes no measured claims about detection range, classification accuracy, location accuracy or interference resilience.
+
+[Back to my engineering portfolio](https://github.com/manikanta-nitw)
