@@ -6,6 +6,8 @@
 
 PRISM stands for **Physics-Informed Reflectarray Inverse System Modelling**. Our three-person team modelled a 5G reflectarray with 400 copper cells. Its beam peaked at **20°** even though nearly half the square Phoenix test predictions missed our width tolerance.
 
+[Phase map](./phase.svg) · [Width tolerance](#how-often-did-the-width-prediction-pass) · [Phase errors](#where-the-phase-error-appears) · [Walkthrough](#project-walkthrough)
+
 ## Reading the 20 × 20 surface
 
 ![Calculated target phase across a 20 by 20 reflectarray](./phase.svg)
@@ -59,6 +61,19 @@ The square Phoenix offered nearly a full turn of phase with lower peak sensitivi
 
 </details>
 
+<details>
+<summary><strong>Worked example · Compare two cells on opposite sides of the feed</strong></summary>
+
+Consider two cells in the same row at x = −7.5 mm and x = +7.5 mm. Their distances from the centred feed are equal, so the feed contribution cancels when we subtract their required phases.
+
+At 3.5 GHz the free-space wavelength is about 85.7 mm. For steering toward positive x at 20°, the phase change from left to right is approximately
+
+**−360° × (15 mm / 85.7 mm) × sin(20°) ≈ −21.6°.**
+
+That difference comes from steering alone. For two cells at unequal distances from the feed, the path-length term also changes. The map combines both effects.
+
+</details>
+
 ## How often did the width prediction pass?
 
 ![KNN tolerance by geometry, ranging from 44.7% to 67.9%.](./widths.svg)
@@ -77,6 +92,27 @@ The square Phoenix cell places a copper patch inside a square loop. In the illus
 | How often is the prediction within tolerance? | 52.4% of test predictions | Nearly half require closer review under that criterion. |
 
 These figures come from the square Phoenix rerun in Table 5.6. The width check uses held-out numerical examples. The phase-error comparison in the next figure uses the separate 400-cell array study. Neither quantity measures the yield of a fabricated board.
+
+</details>
+
+## Where the phase error appears
+
+![Absolute phase error for 400 cells. Median 14.8 degrees, mean 20.8 degrees and 95th percentile 59.2 degrees.](./phase-errors.svg)
+
+The median describes a typical cell. The 95th percentile shows how large the errors became toward the upper end. Both matter because the beam depends on how the contributions from all 400 cells add together.
+
+<details>
+<summary><strong>Trace a predicted width through three different checks</strong></summary>
+
+| Check | What the team evaluated | Result |
+|---|---|---|
+| Geometry bounds | Was the predicted width inside the permitted design range? | All 400 widths fell between 5.26 and 14.42 mm. The fallback search was never triggered. |
+| Phase accuracy | How closely did the predicted width reproduce the required phase at its local angle of incidence? | 34.5% of cells were within 10°, equivalent to 138 of 400. |
+| Array performance | Did the combined field point in the intended direction, and what happened away from the peak? | The main beam reached 20°. The highest sidelobe rose by 3.8 dB. |
+
+**Why 52.4% and 34.5% differ.** The first percentage counts test-set dimensions within 0.05 mm of their reference widths. The second counts cells in the 400-element array within 10° of the required phase. They describe different samples, units and acceptance criteria.
+
+**How to compare angles.** A required phase of +179° and a realised phase of −179° are only 2° apart around a circle. A direct subtraction gives 358°. Wrapping the difference before taking its magnitude avoids treating that boundary crossing as a large error.
 
 </details>
 
@@ -116,5 +152,17 @@ These are numerical results from the team's analytical model. The forward check 
 *Source · Team project report, Chapter 5, Tables 5.2, 5.6, 5.9 and 5.10, and Chapter 6. The phase illustration uses Equation 3.26. This public overview omits the full report, presentation and implementation.*
 
 </details>
+
+## Project walkthrough
+
+**Point to the colour map.** “We started with the beam direction and worked backwards. Each square has a required phase. The model predicts a copper dimension that should produce that phase.”
+
+**Open the tolerance chart.** “This is where the machine learning result got interesting. The model followed the overall trend extremely well. But when we applied our actual width tolerance, only 52.4% of the square Phoenix predictions passed.”
+
+**Compare the phase and beam results.** “We then put predicted widths back into the analytical model. The beam pointed in the right direction, but its highest sidelobe increased. If I reviewed this design using only the beam angle, I would have missed that trade-off.”
+
+**Close with the next test.** “Our forward check shares assumptions with the training data. I’d want an independent full-wave comparison before drawing conclusions about a fabricated array.”
+
+*Evidence guide · The 400-cell phase statistics come from the team report, Chapter 5, pages 75–77. The two-cell calculation above is an illustrative application of Equation 3.26.*
 
 [Portfolio](https://github.com/manikanta-nitw)  /  [Radar design](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/Counter-UAS-Radar)  ·  [CMOS mixer](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/RFIC)  ·  [Antenna array](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/Antenna-Array)  ·  **PRISM**
