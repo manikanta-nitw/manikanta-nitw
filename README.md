@@ -15,6 +15,13 @@
 
 # 🚀 Featured Projects
 
+### RF circuit design and antenna validation
+
+| Project | Engineering evidence |
+|---|---|
+| [180 nm CMOS impulse-radio mixer](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/RFIC) | Follow the signal from the pulse generator to the Gilbert mixer and check a 200 MHz difference frequency. |
+| [2.4 GHz microstrip array](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/Antenna-Array) | Compare three optimisation algorithms in MATLAB and examine the limits of HFSS Custom Array validation. |
+
 ### PRISM · Reflectarray inverse design for sub-6 GHz 5G
 
 [![PRISM — required reflection phase for 400 cells at 3.5 GHz](https://raw.githubusercontent.com/manikanta-nitw/manikanta-nitw/main/PRISM/phase.svg)](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/PRISM)
