@@ -13,14 +13,16 @@
 
 ---
 
-## NIT Warangal internships · May–June 2026
+## Featured project · NOVA
 
-My teammate and I worked on two projects in parallel.
+[![NOVA application firewall. A synthetic email is masked before the reply reaches the user.](https://raw.githubusercontent.com/manikanta-nitw/manikanta-nitw/main/NOVA/redaction.svg)](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/NOVA)
 
-| Project | Our work |
-|---|---|
-| [**NOVA · LLM application firewall**](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/NOVA) | Built a FastAPI gateway for prompt screening, response redaction and audit review. [Try the offline preview](https://github.com/manikanta-nitw/manikanta-nitw/blob/main/NOVA/preview.py). |
-| **ECG image classification** | Prepared ECG images with OpenCV, trained an eight-class TensorFlow CNN and used a confusion matrix to examine misclassifications. |
+**What happens between a chat prompt and the reply?** My teammate and I built a Python gateway that checks user requests, masks sensitive data in model replies and records decisions for review.
+
+[**Explore NOVA**](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/NOVA) · [Download the offline demo](https://github.com/manikanta-nitw/manikanta-nitw/raw/refs/heads/main/NOVA/demo.html) · [Read the evaluation](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/NOVA#review-the-results)
+
+**NIT Warangal · May–June 2026**  
+We completed two internships in parallel. Alongside NOVA, we trained an eight-class ECG image classifier using OpenCV and TensorFlow and examined which classes the model confused.
 
 ## Selected RF and sensing projects
 
