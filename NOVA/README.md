@@ -1,3 +1,5 @@
+> **[Open the standalone NOVA-AI-Firewall repository](https://github.com/manikanta-nitw/NOVA-AI-Firewall)** for the current project. This copy keeps earlier portfolio links working.
+
 ![NOVA masks a synthetic email address before the model reply reaches the user.](./redaction.svg)
 
 # NOVA · Neural Output & Vulnerability Armor

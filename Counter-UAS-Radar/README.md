@@ -1,3 +1,5 @@
+> **[Open the standalone SDR-Passive-Radar repository](https://github.com/manikanta-nitw/SDR-Passive-Radar)** for the current project. This copy keeps earlier portfolio links working.
+
 ![Coastal listening station, broadcast tower and aircraft in a sunset illustration](./coast.svg)
 
 *AI-generated concept art · Design only · No field trials*

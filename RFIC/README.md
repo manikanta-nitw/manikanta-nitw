@@ -1,3 +1,5 @@
+> **[Open the standalone RFIC-CMOS-Mixer repository](https://github.com/manikanta-nitw/RFIC-CMOS-Mixer)** for the current project. This copy keeps earlier portfolio links working.
+
 ![Conceptual copper spiral inductors on a silicon die](./silicon.svg)
 
 *AI-generated concept art · Circuit simulation · No fabricated chip*

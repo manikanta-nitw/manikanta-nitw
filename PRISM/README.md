@@ -1,3 +1,5 @@
+> **[Open the standalone PRISM-5G-Reflectarray repository](https://github.com/manikanta-nitw/PRISM-5G-Reflectarray)** for the current project. This copy keeps earlier portfolio links working.
+
 ![Sculptural interpretation of a tilted wavefront over a patterned panel](./wavefront.svg)
 
 *AI-generated concept art · 3.3–4.3 GHz · Analytical model*
