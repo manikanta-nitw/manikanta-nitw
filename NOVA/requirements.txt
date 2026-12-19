@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+httpx
+python-dotenv
+aiosqlite
+pydantic
+scikit-learn
+sentence-transformers
+transformers
+torch
+numpy
+cryptography
+websockets
+slowapi
+python-multipart

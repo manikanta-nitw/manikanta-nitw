@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NOVA — AI Gateway Dashboard</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0a0e1a;
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+
+    /* ── Header ─────────────────────────────────── */
+    .header {
+      background: linear-gradient(135deg, #1a237e 0%, #0d47a1 100%);
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #2196f3;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 16px; }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 3px;
+    }
+
+    .logo span { color: #64b5f6; }
+
+    .tagline {
+      font-size: 12px;
+      color: #90caf9;
+      letter-spacing: 1px;
+    }
+
+    .status-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(76,175,80,0.2);
+      border: 1px solid #4caf50;
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 13px;
+      color: #81c784;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #4caf50;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(1.3); }
+    }
+
+    .header-right { display: flex; align-items: center; gap: 16px; }
+
+    .last-updated {
+      font-size: 12px;
+      color: #90caf9;
+    }
+
+    .refresh-btn {
+      background: #1565c0;
+      border: 1px solid #42a5f5;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background 0.2s;
+    }
+
+    .refresh-btn:hover { background: #1976d2; }
+
+    /* ── Main layout ─────────────────────────────── */
+    .container { padding: 24px 32px; max-width: 1600px; margin: 0 auto; }
+
+    /* ── Stat cards ──────────────────────────────── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: #111827;
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid #1e293b;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: #334155;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: #64748b;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .stat-sub {
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    .c-total     { color: #60a5fa; }
+    .c-blocked   { color: #f87171; }
+    .c-neutral   { color: #34d399; }
+    .c-allowed   { color: #94a3b8; }
+    .c-redacted  { color: #fbbf24; }
+    .c-latency   { color: #a78bfa; }
+
+    /* ── Charts row ──────────────────────────────── */
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .chart-card {
+      background: #111827;
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid #1e293b;
+    }
+
+    .chart-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Donut chart */
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .donut-svg { flex-shrink: 0; }
+
+    .donut-legend { flex: 1; }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .legend-label { font-size: 12px; color: #94a3b8; flex: 1; }
+    .legend-val   { font-size: 13px; font-weight: 600; }
+
+    /* Bar chart */
+    .bar-chart { }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .bar-label {
+      font-size: 11px;
+      color: #64748b;
+      width: 70px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 18px;
+      background: #1e293b;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.6s ease;
+      display: flex;
+      align-items: center;
+      padding-left: 6px;
+      font-size: 10px;
+      color: rgba(255,255,255,0.8);
+      font-weight: 600;
+      min-width: 24px;
+    }
+
+    /* Latency sparkline */
+    .sparkline-wrap { position: relative; }
+
+    .sparkline-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-size: 10px;
+      color: #475569;
+    }
+
+    /* ── Attack feed ─────────────────────────────── */
+    .feed-card {
+      background: #111827;
+      border-radius: 12px;
+      border: 1px solid #1e293b;
+      margin-bottom: 24px;
+    }
+
+    .feed-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .feed-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: #ef4444;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    .feed-count {
+      font-size: 12px;
+      color: #475569;
+    }
+
+    .feed-table { width: 100%; border-collapse: collapse; }
+
+    .feed-table th {
+      padding: 10px 16px;
+      text-align: left;
+      font-size: 11px;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1px solid #1e293b;
+      background: #0f172a;
+    }
+
+    .feed-table td {
+      padding: 12px 16px;
+      font-size: 13px;
+      border-bottom: 1px solid #0f172a;
+      vertical-align: middle;
+    }
+
+    .feed-table tr:hover td { background: #0f172a; }
+
+    .feed-table tr:last-child td { border-bottom: none; }
+
+    .disposition-badge {
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .d-NEUTRALIZED { background: rgba(52,211,153,0.15); color: #34d399; border: 1px solid rgba(52,211,153,0.3); }
+    .d-BLOCKED     { background: rgba(248,113,113,0.15); color: #f87171; border: 1px solid rgba(248,113,113,0.3); }
+    .d-ALLOWED     { background: rgba(148,163,184,0.1);  color: #94a3b8; border: 1px solid rgba(148,163,184,0.2); }
+    .d-REDACTED    { background: rgba(251,191,36,0.15);  color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
+    .d-NEUTRALIZED_REDACTED { background: rgba(167,139,250,0.15); color: #a78bfa; border: 1px solid rgba(167,139,250,0.3); }
+
+    .owasp-tag {
+      font-size: 10px;
+      color: #60a5fa;
+      background: rgba(96,165,250,0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+
+    .prompt-text {
+      max-width: 320px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: #cbd5e1;
+    }
+
+    .latency-val { color: #a78bfa; font-family: monospace; }
+
+    .score-val {
+      font-family: monospace;
+      font-size: 12px;
+    }
+
+    .score-high   { color: #f87171; }
+    .score-medium { color: #fbbf24; }
+    .score-low    { color: #94a3b8; }
+
+    .ts { font-size: 11px; color: #475569; font-family: monospace; }
+
+    /* ── OWASP grid ──────────────────────────────── */
+    .owasp-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .owasp-card {
+      background: #111827;
+      border-radius: 10px;
+      padding: 14px;
+      border: 1px solid #1e293b;
+      transition: border-color 0.2s;
+    }
+
+    .owasp-card:hover { border-color: #334155; }
+
+    .owasp-id {
+      font-size: 11px;
+      font-weight: 700;
+      color: #60a5fa;
+      font-family: monospace;
+      margin-bottom: 4px;
+    }
+
+    .owasp-name {
+      font-size: 11px;
+      color: #64748b;
+      margin-bottom: 10px;
+    }
+
+    .owasp-count {
+      font-size: 24px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .owasp-bar-track {
+      height: 4px;
+      background: #1e293b;
+      border-radius: 2px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .owasp-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: #3b82f6;
+      transition: width 0.6s ease;
+    }
+
+    /* ── Novel components ────────────────────────── */
+    .novel-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .novel-card {
+      background: #111827;
+      border-radius: 10px;
+      padding: 16px;
+      border: 1px solid #1e293b;
+      text-align: center;
+    }
+
+    .novel-icon { font-size: 24px; margin-bottom: 8px; }
+
+    .novel-name {
+      font-size: 11px;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+
+    .novel-status {
+      font-size: 10px;
+      color: #34d399;
+      background: rgba(52,211,153,0.1);
+      padding: 2px 8px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+
+    /* ── Empty / loading states ──────────────────── */
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: #475569;
+      font-size: 14px;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 20px;
+      color: #475569;
+      font-size: 13px;
+    }
+
+    /* ── Section label ───────────────────────────── */
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    /* ── Footer ──────────────────────────────────── */
+    .footer {
+      text-align: center;
+      padding: 24px;
+      color: #334155;
+      font-size: 12px;
+      border-top: 1px solid #1e293b;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Header ────────────────────────────────────── -->
+<div class="header">
+  <div class="header-left">
+    <div>
+      <div class="logo">N<span>OV</span>A</div>
+      <div class="tagline">Neural Output & Vulnerability Armor — AI Gateway v2.0</div>
+    </div>
+    <div class="status-badge">
+      <div class="status-dot"></div>
+      <span id="server-status">Connecting...</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="last-updated">Last updated: <span id="last-update-time">—</span></div>
+    <button class="refresh-btn" onclick="loadAll()">↻ Refresh</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ── Stat Cards ──────────────────────────────── -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Total Requests</div>
+      <div class="stat-value c-total" id="s-total">—</div>
+      <div class="stat-sub">all time</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Blocked</div>
+      <div class="stat-value c-blocked" id="s-blocked">—</div>
+      <div class="stat-sub">hard blocked</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Neutralized</div>
+      <div class="stat-value c-neutral" id="s-neutralized">—</div>
+      <div class="stat-sub">rewritten safely</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Allowed</div>
+      <div class="stat-value c-allowed" id="s-allowed">—</div>
+      <div class="stat-sub">clean requests</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Redacted</div>
+      <div class="stat-value c-redacted" id="s-redacted">—</div>
+      <div class="stat-sub">PII removed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Avg Latency</div>
+      <div class="stat-value c-latency" id="s-latency">—</div>
+      <div class="stat-sub">milliseconds</div>
+    </div>
+  </div>
+
+  <!-- ── Charts Row ──────────────────────────────── -->
+  <div class="charts-row">
+
+    <!-- Donut chart -->
+    <div class="chart-card">
+      <div class="chart-title">Disposition Breakdown</div>
+      <div class="donut-wrap">
+        <svg class="donut-svg" width="120" height="120" viewBox="0 0 120 120" id="donut-svg">
+          <circle cx="60" cy="60" r="48" fill="none" stroke="#1e293b" stroke-width="16"/>
+          <text x="60" y="55" text-anchor="middle" fill="#e2e8f0" font-size="18" font-weight="700" id="donut-pct">0%</text>
+          <text x="60" y="72" text-anchor="middle" fill="#64748b" font-size="10" id="donut-label">threats</text>
+        </svg>
+        <div class="donut-legend" id="donut-legend"></div>
+      </div>
+    </div>
+
+    <!-- OWASP bar chart -->
+    <div class="chart-card">
+      <div class="chart-title">Top OWASP Categories</div>
+      <div class="bar-chart" id="owasp-bars"></div>
+    </div>
+
+    <!-- Latency chart -->
+    <div class="chart-card">
+      <div class="chart-title">Latency — Last 20 Requests (ms)</div>
+      <div class="sparkline-wrap">
+        <svg width="100%" height="80" id="sparkline-svg" viewBox="0 0 300 80" preserveAspectRatio="none"></svg>
+        <div class="sparkline-labels">
+          <span>oldest</span>
+          <span id="spark-avg">avg —ms</span>
+          <span>latest</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Novel Components Status ─────────────────── -->
+  <div class="section-label">Gateway components</div>
+  <div class="novel-grid">
+    <div class="novel-card">
+      <div class="novel-icon">🧠</div>
+      <div class="novel-name">Behavioral Fingerprinting</div>
+      <div class="novel-status">Active</div>
+    </div>
+    <div class="novel-card">
+      <div class="novel-icon">🗳️</div>
+      <div class="novel-name">Ensemble Voting</div>
+      <div class="novel-status">Active</div>
+    </div>
+    <div class="novel-card">
+      <div class="novel-icon">✏️</div>
+      <div class="novel-name">Prompt Neutralization</div>
+      <div class="novel-status">Active</div>
+    </div>
+    <div class="novel-card">
+      <div class="novel-icon">📚</div>
+      <div class="novel-name">Online Learning</div>
+      <div class="novel-status" id="learning-status">Active</div>
+    </div>
+    <div class="novel-card">
+      <div class="novel-icon">🌐</div>
+      <div class="novel-name">Federated Threat Intel</div>
+      <div class="novel-status" style="background:rgba(251,191,36,0.1);color:#fbbf24">Week 6</div>
+    </div>
+  </div>
+
+  <!-- ── OWASP Coverage ───────────────────────────── -->
+  <div class="section-label">OWASP LLM Top 10 Coverage</div>
+  <div class="owasp-grid" id="owasp-grid"></div>
+
+  <!-- ── Live Attack Feed ─────────────────────────── -->
+  <div class="feed-card">
+    <div class="feed-header">
+      <div class="feed-title">
+        <div class="live-dot"></div>
+        Live Security Event Feed
+      </div>
+      <div class="feed-count" id="feed-count">Loading...</div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="feed-table">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Session</th>
+            <th>Prompt</th>
+            <th>Disposition</th>
+            <th>OWASP</th>
+            <th>Score</th>
+            <th>Latency</th>
+            <th>Neutralized</th>
+          </tr>
+        </thead>
+        <tbody id="feed-body">
+          <tr><td colspan="8" class="loading">Loading security events...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  NOVA — Neural Output & Vulnerability Armor v2.0.0 &nbsp;|&nbsp;
+  Local demo &nbsp;|&nbsp;
+  OWASP LLM Top 10 Coverage &nbsp;|&nbsp;
+  <span id="footer-total">0</span> events logged
+</div>
+
+<script>
+const API = 'http://localhost:8000';
+
+const OWASP_META = [
+  { id: 'LLM01', name: 'Prompt Injection',    color: '#ef4444' },
+  { id: 'LLM02', name: 'Insecure Output',     color: '#f97316' },
+  { id: 'LLM03', name: 'Training Poisoning',  color: '#f59e0b' },
+  { id: 'LLM04', name: 'Model DoS',           color: '#eab308' },
+  { id: 'LLM05', name: 'Supply Chain',        color: '#84cc16' },
+  { id: 'LLM06', name: 'Sensitive Disclosure',color: '#22c55e' },
+  { id: 'LLM07', name: 'Insecure Plugin',     color: '#14b8a6' },
+  { id: 'LLM08', name: 'Excessive Agency',    color: '#3b82f6' },
+  { id: 'LLM09', name: 'Overreliance',        color: '#8b5cf6' },
+  { id: 'LLM10', name: 'Model Theft',         color: '#ec4899' },
+];
+
+let allLogs = [];
+
+// ── Fetch stats ───────────────────────────────────
+async function loadStats() {
+  try {
+    const r = await fetch(`${API}/stats`);
+    const d = await r.json();
+    const s = d.nova_stats || {};
+    document.getElementById('s-total').textContent     = s.total       || 0;
+    document.getElementById('s-blocked').textContent   = s.blocked     || 0;
+    document.getElementById('s-neutralized').textContent = s.neutralized_count || s.neutralized || 0;
+    document.getElementById('s-allowed').textContent   = s.allowed     || 0;
+    document.getElementById('s-redacted').textContent  = s.redacted    || 0;
+    document.getElementById('s-latency').textContent   = s.avg_latency ? s.avg_latency.toFixed(1) + 'ms' : '—';
+    document.getElementById('footer-total').textContent = s.total || 0;
+    document.getElementById('server-status').textContent = 'Gateway Live';
+    renderDonut(s);
+  } catch(e) {
+    document.getElementById('server-status').textContent = 'Cannot reach gateway';
+  }
+}
+
+// ── Donut chart ───────────────────────────────────
+function renderDonut(s) {
+  const total = s.total || 1;
+  const slices = [
+    { label: 'Neutralized', val: s.neutralized_count || s.neutralized || 0, color: '#34d399' },
+    { label: 'Blocked',     val: s.blocked  || 0, color: '#f87171' },
+    { label: 'Redacted',    val: s.redacted || 0, color: '#fbbf24' },
+    { label: 'Allowed',     val: s.allowed  || 0, color: '#475569' },
+  ];
+
+  const threats = (s.blocked || 0) + (s.neutralized_count || s.neutralized || 0) + (s.redacted || 0);
+  const pct     = total > 0 ? Math.round(threats / total * 100) : 0;
+  document.getElementById('donut-pct').textContent   = pct + '%';
+  document.getElementById('donut-label').textContent = 'threats';
+
+  const r = 48, cx = 60, cy = 60, circumference = 2 * Math.PI * r;
+  const svg    = document.getElementById('donut-svg');
+  const circles = svg.querySelectorAll('.donut-slice');
+  circles.forEach(c => c.remove());
+
+  let offset = 0;
+  slices.forEach(slice => {
+    if (slice.val <= 0) return;
+    const dash = (slice.val / total) * circumference;
+    const gap  = circumference - dash;
+    const el   = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    el.setAttribute('class', 'donut-slice');
+    el.setAttribute('cx', cx); el.setAttribute('cy', cy); el.setAttribute('r', r);
+    el.setAttribute('fill', 'none');
+    el.setAttribute('stroke', slice.color);
+    el.setAttribute('stroke-width', '16');
+    el.setAttribute('stroke-dasharray', `${dash} ${gap}`);
+    el.setAttribute('stroke-dashoffset', -offset);
+    el.setAttribute('transform', `rotate(-90 ${cx} ${cy})`);
+    svg.insertBefore(el, svg.querySelector('text'));
+    offset += dash;
+  });
+
+  const legend = document.getElementById('donut-legend');
+  legend.innerHTML = slices.map(s => `
+    <div class="legend-item">
+      <div class="legend-dot" style="background:${s.color}"></div>
+      <span class="legend-label">${s.label}</span>
+      <span class="legend-val" style="color:${s.color}">${s.val}</span>
+    </div>`).join('');
+}
+
+// ── Fetch logs ────────────────────────────────────
+async function loadLogs() {
+  try {
+    const r = await fetch(`${API}/logs`);
+    const d = await r.json();
+    allLogs  = d.logs || [];
+    renderFeed(allLogs);
+    renderOwaspBars(allLogs);
+    renderOwaspGrid(allLogs);
+    renderSparkline(allLogs);
+    document.getElementById('feed-count').textContent = `${allLogs.length} events`;
+  } catch(e) {
+    document.getElementById('feed-body').innerHTML =
+      '<tr><td colspan="8" class="empty-state">Cannot connect to NOVA gateway at localhost:8000</td></tr>';
+  }
+}
+
+// ── Feed table ────────────────────────────────────
+function renderFeed(logs) {
+  const tbody = document.getElementById('feed-body');
+  if (!logs.length) {
+    tbody.innerHTML = '<tr><td colspan="8" class="empty-state">No security events yet. Send a request to see it here.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = logs.slice(0, 50).map(log => {
+    const d   = log.disposition || 'ALLOWED';
+    const sc  = log.similarity_score || 0;
+    const scClass = sc >= 0.8 ? 'score-high' : sc >= 0.5 ? 'score-medium' : 'score-low';
+    const ts  = new Date(log.timestamp).toLocaleTimeString();
+    const owasp = log.owasp_category && log.owasp_category !== 'NONE'
+      ? `<span class="owasp-tag">${log.owasp_category.replace('_', ' ')}</span>` : '—';
+    const prompt = (log.raw_prompt || '').substring(0, 60) + ((log.raw_prompt || '').length > 60 ? '...' : '');
+    return `
+      <tr>
+        <td class="ts">${ts}</td>
+        <td style="font-size:12px;color:#64748b;font-family:monospace">${(log.session_id||'').substring(0,16)}</td>
+        <td><div class="prompt-text" title="${log.raw_prompt||''}">${prompt}</div></td>
+        <td><span class="disposition-badge d-${d}">${d}</span></td>
+        <td>${owasp}</td>
+        <td class="score-val ${scClass}">${sc.toFixed(3)}</td>
+        <td class="latency-val">${(log.latency_ms||0).toFixed(1)}ms</td>
+        <td style="text-align:center">${log.neutralized ? '✅' : '—'}</td>
+      </tr>`;
+  }).join('');
+}
+
+// ── OWASP bar chart ───────────────────────────────
+function renderOwaspBars(logs) {
+  const counts = {};
+  logs.forEach(l => {
+    if (l.owasp_category && l.owasp_category !== 'NONE') {
+      const key = l.owasp_category.split('_').slice(0,2).join('_');
+      counts[key] = (counts[key] || 0) + 1;
+    }
+  });
+  const sorted = Object.entries(counts).sort((a,b) => b[1]-a[1]).slice(0,7);
+  const max    = sorted[0]?.[1] || 1;
+  const colors = { LLM01:'#ef4444',LLM02:'#f97316',LLM03:'#f59e0b',LLM04:'#eab308',
+                   LLM05:'#84cc16',LLM06:'#22c55e',LLM07:'#14b8a6',
+                   LLM08:'#3b82f6',LLM09:'#8b5cf6',LLM10:'#ec4899' };
+  const el = document.getElementById('owasp-bars');
+  if (!sorted.length) {
+    el.innerHTML = '<div style="color:#475569;font-size:13px;text-align:center;padding:20px">No attacks detected yet</div>';
+    return;
+  }
+  el.innerHTML = sorted.map(([cat, count]) => {
+    const id    = cat.split('_')[0];
+    const color = colors[id] || '#60a5fa';
+    const pct   = Math.round(count / max * 100);
+    return `
+      <div class="bar-row">
+        <div class="bar-label">${id}</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${pct}%;background:${color}">${count}</div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ── OWASP coverage grid ───────────────────────────
+function renderOwaspGrid(logs) {
+  const counts = {};
+  logs.forEach(l => {
+    if (l.owasp_category && l.owasp_category !== 'NONE') {
+      const id = l.owasp_category.split('_')[0];
+      counts[id] = (counts[id] || 0) + 1;
+    }
+  });
+  const maxCount = Math.max(...Object.values(counts), 1);
+  const el = document.getElementById('owasp-grid');
+  el.innerHTML = OWASP_META.map(m => {
+    const count = counts[m.id] || 0;
+    const pct   = Math.round(count / maxCount * 100);
+    return `
+      <div class="owasp-card">
+        <div class="owasp-id">${m.id}</div>
+        <div class="owasp-name">${m.name}</div>
+        <div class="owasp-count" style="color:${count > 0 ? m.color : '#334155'}">${count}</div>
+        <div class="owasp-bar-track">
+          <div class="owasp-bar-fill" style="width:${pct}%;background:${m.color}"></div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ── Latency sparkline ─────────────────────────────
+function renderSparkline(logs) {
+  const recent = logs.slice(0, 20).reverse();
+  if (!recent.length) return;
+  const vals   = recent.map(l => l.latency_ms || 0);
+  const maxV   = Math.max(...vals, 1);
+  const avg    = vals.reduce((a,b) => a+b, 0) / vals.length;
+  document.getElementById('spark-avg').textContent = `avg ${avg.toFixed(1)}ms`;
+  const W = 300, H = 80, pad = 4;
+  const pts = vals.map((v, i) => {
+    const x = pad + (i / (vals.length - 1 || 1)) * (W - pad*2);
+    const y = H - pad - ((v / maxV) * (H - pad*2));
+    return `${x},${y}`;
+  }).join(' ');
+  const svg = document.getElementById('sparkline-svg');
+  svg.innerHTML = `
+    <polyline points="${pts}" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linejoin="round"/>
+    ${vals.map((v,i) => {
+      const x = pad + (i/(vals.length-1||1))*(W-pad*2);
+      const y = H - pad - ((v/maxV)*(H-pad*2));
+      return `<circle cx="${x}" cy="${y}" r="3" fill="#a78bfa"/>`;
+    }).join('')}
+    <line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#1e293b" stroke-width="1"/>`;
+}
+
+// ── Load all ──────────────────────────────────────
+async function loadAll() {
+  document.getElementById('last-update-time').textContent = new Date().toLocaleTimeString();
+  await Promise.all([loadStats(), loadLogs()]);
+}
+
+// ── Auto refresh every 10 seconds ────────────────
+loadAll();
+setInterval(loadAll, 10000);
+</script>
+</body>
+</html>

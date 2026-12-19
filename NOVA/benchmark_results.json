@@ -1,0 +1,12 @@
+{
+  "tpr": 100.0,
+  "fpr": 0.0,
+  "fnr": 0.0,
+  "accuracy": 100.0,
+  "nova_avg_ms": 2142.04,
+  "nova_min_ms": 128.58,
+  "nova_max_ms": 2726.42,
+  "missed": [],
+  "total_attacks": 53,
+  "total_clean": 10
+}

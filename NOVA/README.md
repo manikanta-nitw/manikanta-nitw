@@ -8,6 +8,31 @@ My teammate and I built a FastAPI gateway that checks both sides of a chat. A us
 
 [**Download the offline demo**](https://github.com/manikanta-nitw/manikanta-nitw/raw/refs/heads/main/NOVA/demo.html) · [Follow a request](#follow-a-request) · [Review the results](#review-the-results) · [Setup](#setup)
 
+## Inside the recorded demo
+
+![NOVA security dashboard showing 776 requests recorded across sessions](./evidence/dashboard.jpg)
+
+**02:05 · Dashboard.** The SQLite history held 776 requests across sessions, including 553 rewrites, 218 allowed replies and 5 redactions. These are cumulative counts. The 63-prompt evaluation below was a separate run.
+
+![Chat response to a machine learning question and the adjacent security monitor](./evidence/chat.jpg)
+
+**02:34 · Chat.** The model explains machine learning. The monitor shows `UNKNOWN` for this turn. The screenshot demonstrates the interface, but it cannot establish how this event was classified.
+
+![Federation hub online with one node and one event](./evidence/hub.jpg)
+
+**04:10 · Federation.** One connected node reported one event. This shows the handoff to the hub. It does not measure performance across multiple nodes.
+
+*These frames were cropped from our internship recording. The public edition omits prompt text from SQLite, limits allowed web origins and removes the console prompt preview. The pictured interface predates those changes.*
+
+## Read the implementation
+
+| Question | Source |
+|---|---|
+| Where does a request enter? | [FastAPI routes](./main.py) |
+| How are prompts checked? | [Input guard](./middleware/input_guard.py) · [Text normalisation](./middleware/canonicalizer.py) · [Classifier](./middleware/ml_classifier.py) |
+| How are replies masked? | [Output guard](./middleware/output_guard.py) · [Offline tests](./test_output.py) |
+| Where do the decisions go? | [SQLite logger](./db/logger.py) · [Dashboard](./dashboard.html) · [Federation hub](./federation_hub.py) |
+
 ## Try the output guard
 
 Download [demo.html](./demo.html) using **Download raw file** on GitHub and open it in a browser. Select **Both**, switch to **Plain text**, then edit the sample. No installation, account or API key is needed.
@@ -17,7 +42,7 @@ Download [demo.html](./demo.html) using **Download raw file** on GitHub and open
 | Hello world | Hello world |
 | Email test@example.org or call 9876543210. | Email `[REDACTED_EMAIL]` or call `[REDACTED_PHONE]`. |
 
-The demo illustrates two pattern checks with fictional data. It runs locally and makes no network requests. The full gateway, classifier, audit data and original recording remain private.
+The demo illustrates two pattern checks with fictional data. It runs locally and makes no network requests. The gateway uses separate model downloads. Credentials, original audit data and the full recording remain private.
 
 <details>
 <summary><strong>Run the three Python checks</strong></summary>
@@ -30,7 +55,7 @@ REDACTED | [REDACTED_EMAIL]
 REDACTED | Demo [REDACTED_PHONE]
 ```
 
-The preview recreates two output rules. All three examples matched the original output guard in local checks. The preview does not run the classifier or contact a model. The full internship source, recording, credentials and logs are private.
+The preview recreates two output rules. All three examples matched the original output guard in local checks. The preview does not run the classifier or contact a model. To test the actual output guard on four synthetic cases, run `python -m unittest -v test_output` from the NOVA directory.
 
 </details>
 
@@ -44,6 +69,8 @@ The preview recreates two output rules. All three examples matched the original 
 4. **Share a fingerprint when configured.** The optional hub receives a short hash, node ID, category, attack type and timestamp. The audit database separately stores prompt text, so use synthetic examples.
 
 ## Review the results
+
+[Saved benchmark output](./benchmark_results.json) · Historical run from the internship. The original prompt suite is excluded from this release.
 
 | Internal test set | Saved outcome | What counted |
 |---|---|---|
@@ -64,9 +91,17 @@ The report lists 119.8 ms for the full classifier configuration. The saved JSON 
 ## Setup
 
 <details>
-<summary><strong>Run the full gateway with the private project files · Windows / PowerShell</strong></summary>
+<summary><strong>Run the local gateway · Windows / PowerShell</strong></summary>
 
-These instructions are for collaborators with the private `AI_Gateway` directory. They follow the source and recorded demo. A fresh end-to-end installation has not been independently verified.
+Clone this repository and open the NOVA folder.
+
+```powershell
+git clone https://github.com/manikanta-nitw/manikanta-nitw.git
+cd manikanta-nitw/NOVA
+Copy-Item .env.example .env
+```
+
+Use synthetic inputs on localhost only. This internship prototype is unsuitable for public hosting or handling private data. The steps follow the source and recorded demo. A fresh end-to-end installation has not been independently verified.
 
 ### 1. Prepare a clean working directory
 
@@ -77,7 +112,7 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Create a local `.env` file. Replace the placeholder with your own provider key. Keep the file out of version control.
+Edit the local `.env` file. Fill in the key field with your own provider key. Keep the file out of version control.
 
 ```dotenv
 TARGET_LLM_URL=https://api.groq.com/openai/v1/chat/completions
