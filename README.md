@@ -13,6 +13,15 @@
 
 ---
 
+## NIT Warangal internships · May–June 2026
+
+My teammate and I worked on two projects in parallel.
+
+| Project | Our work |
+|---|---|
+| [**NOVA · LLM application firewall**](https://github.com/manikanta-nitw/manikanta-nitw/tree/main/NOVA) | Built a FastAPI gateway for prompt screening, response redaction and audit review. [Try the offline preview](https://github.com/manikanta-nitw/manikanta-nitw/blob/main/NOVA/preview.py). |
+| **ECG image classification** | Prepared ECG images with OpenCV, trained an eight-class TensorFlow CNN and used a confusion matrix to examine misclassifications. |
+
 ## Selected RF and sensing projects
 
 <table>
